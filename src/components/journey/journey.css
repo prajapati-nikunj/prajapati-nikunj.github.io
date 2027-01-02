@@ -1,0 +1,46 @@
+/* The phone in the story. Each data-step is a finished picture, and the transitions tell what happens between them. */
+.jo { overflow: visible; }
+.jo :is(g, path, rect) { transition: transform 0.95s cubic-bezier(0.5, 0, 0.1, 1), opacity 0.5s ease, stroke-dashoffset 0.9s ease; }
+.jo-body { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+.jo-island { fill: var(--line-strong); }
+.jo-soft { fill: color-mix(in srgb, var(--ink) 11%, var(--surface)); }
+.jo-main { fill: var(--primary); }
+.jo-on { fill: var(--on-primary); }
+.jo-accent { fill: var(--accent); }
+.jo-ink { fill: var(--ink); }
+.jo-mute { fill: var(--muted); }
+.jo-tick { fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The same app under many names, each in a colour of the theme */
+.jo-brand-0 { fill: var(--g3); }
+.jo-brand-1 { fill: var(--g1); }
+.jo-brand-3 { fill: var(--g2); }
+.jo-brand-4 { fill: color-mix(in srgb, var(--g1) 55%, var(--ink)); }
+
+.jo-hero, .jo-copy { transform-origin: 240px 200px; }
+.jo-copy { opacity: 0; transform: scale(0.7); }
+[data-step='0'] .jo-hero { transform: scale(1.5); }
+[data-step='1'] .jo-copy { opacity: 1; transform: translateX(calc(var(--side) * 92px)) scale(calc(1.16 - var(--i) * 0.13)); transition-delay: calc(var(--i) * 70ms); }
+[data-step='2'] .jo-hero { transform: scale(0.8); }
+[data-step='2'] .jo-copy { opacity: 1; transform: translate(var(--x), var(--y)) scale(0.86); }
+[data-step='3'] .jo-hero { transform: translateX(-102px) scale(1.24) rotate(-5deg); }
+
+.jo-screen { opacity: 0; }
+[data-step='0'] .jo-screen-0, [data-step='1'] .jo-screen-1, [data-step='2'] .jo-screen-2, [data-step='3'] .jo-screen-3 { opacity: 1; transition-delay: 0.3s; }
+[data-step='0'] .jo-item { animation: jo-item 0.6s calc(0.35s + var(--i) * 0.13s) var(--ease-out) backwards; }
+
+.jo-links path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-step='2'] .jo-links path { stroke-dashoffset: 0; transition-delay: 0.45s; }
+
+.jo-world { opacity: 0; transform: translateX(46px); }
+[data-step='3'] .jo-world { opacity: 1; transform: none; transition-delay: 0.3s; }
+.jo-top { fill: var(--g3); }
+.jo-left { fill: var(--g1); }
+.jo-right { fill: color-mix(in srgb, var(--g1) 62%, #000); }
+.jo-mesh, .jo-frame { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.jo-frame { stroke-width: 3; stroke-linecap: round; }
+.jo-ray { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: 0.6; }
+.jo-note { transform: translateY(14px); opacity: 0; }
+[data-step='3'] .jo-note { transform: none; opacity: 1; transition-delay: 0.9s; }
+
+@keyframes jo-item { from { opacity: 0; transform: translateY(18px); } }

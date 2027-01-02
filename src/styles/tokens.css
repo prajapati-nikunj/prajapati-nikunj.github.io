@@ -1,0 +1,161 @@
+/*
+ * Design tokens. A palette sets colours, one gradient and a font pair.
+ * Everything else (type scale, radii, shadows, motion, layers) is shared.
+ */
+:root {
+  /* type scale */
+  --text-hero: clamp(2.5rem, 1.2rem + 4.1vw, 4.5rem);
+  --text-section: clamp(2rem, 1.4rem + 1.9vw, 3rem);
+  --text-card: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+
+  /* space, shape, depth */
+  --space-section: clamp(5rem, 3rem + 7vw, 8.5rem);
+  --radius-control: 12px;
+  --radius-panel: 20px;
+  --shadow-soft: 0 18px 40px -24px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 30px 70px -30px rgb(0 0 0 / 0.7);
+
+  /* motion */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 640ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* layers */
+  --z-nav: 50;
+  --z-popover: 60;
+  --z-skip: 70;
+}
+
+:root,
+[data-palette='cyan'] {
+  --bg: #080d1a;
+  --surface: #111c35;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --accent: #00d4ff;
+  --g1: #2563eb;
+  --g2: #139cf5;
+  --g3: #00d4ff;
+  --font-display: 'Space Grotesk';
+  --font-text: 'Inter';
+  --heading-weight: 700;
+  --heading-track: -0.045em;
+  color-scheme: dark;
+}
+[data-palette='violet'] {
+  --bg: #09090b;
+  --surface: #181326;
+  --ink: #fafafa;
+  --muted: #aba5b8;
+  --primary: #6d28d9;
+  --on-primary: #ffffff;
+  --accent: #b975fa;
+  --g1: #8344ec;
+  --g2: #a855f7;
+  --g3: #ec4899;
+  --font-display: 'Sora';
+  --font-text: 'DM Sans';
+  --heading-weight: 600;
+  --heading-track: -0.05em;
+  color-scheme: dark;
+}
+[data-palette='orange'] {
+  --bg: #171717;
+  --surface: #292524;
+  --ink: #fafaf9;
+  --muted: #b8b0a9;
+  --primary: #f97316;
+  --on-primary: #1c0a00;
+  --accent: #fb923c;
+  --g1: #ea580c;
+  --g2: #f97316;
+  --g3: #fdba74;
+  --font-display: 'Manrope';
+  --font-text: 'Inter';
+  --heading-weight: 700;
+  --heading-track: -0.045em;
+  color-scheme: dark;
+}
+[data-palette='emerald'] {
+  --bg: #061a14;
+  --surface: #102d24;
+  --ink: #f0fdf7;
+  --muted: #9dbcb0;
+  --primary: #059669;
+  --on-primary: #00110b;
+  --accent: #34d399;
+  --g1: #059669;
+  --g2: #10b981;
+  --g3: #6ee7b7;
+  --font-display: 'Plus Jakarta Sans';
+  --font-text: 'Inter';
+  --heading-weight: 700;
+  --heading-track: -0.045em;
+  color-scheme: dark;
+}
+[data-palette='white'] {
+  --bg: #ffffff;
+  --surface: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --accent: #5b34e0;
+  --g1: #2563eb;
+  --g2: #5250ec;
+  --g3: #7c3aed;
+  --font-display: 'Outfit';
+  --font-text: 'Inter';
+  --heading-weight: 600;
+  --heading-track: -0.035em;
+  --shadow-soft: 0 18px 40px -26px rgb(15 23 42 / 0.35);
+  --shadow-lift: 0 30px 70px -34px rgb(15 23 42 / 0.45);
+  color-scheme: light;
+}
+[data-palette='gold'] {
+  --bg: #080b12;
+  --surface: #151b2a;
+  --ink: #faf6ec;
+  --muted: #b3ad9f;
+  --primary: #b68d40;
+  --on-primary: #120c02;
+  --accent: #e5c783;
+  --g1: #b08433;
+  --g2: #d4af37;
+  --g3: #f5e6b3;
+  --font-display: 'Playfair Display';
+  --font-text: 'Manrope';
+  --heading-weight: 600;
+  --heading-track: -0.02em;
+  color-scheme: dark;
+}
+[data-palette='neon'] {
+  --bg: #050505;
+  --surface: #171124;
+  --ink: #fafafa;
+  --muted: #aea7bd;
+  --primary: #ec4899;
+  --on-primary: #17000b;
+  --accent: #f472b6;
+  --g1: #ec4899;
+  --g2: #8b5cf6;
+  --g3: #38bdf8;
+  --font-display: 'Outfit';
+  --font-text: 'Space Grotesk';
+  --heading-weight: 600;
+  --heading-track: -0.035em;
+  color-scheme: dark;
+}
+
+/* Derived from the palette in use, so no palette has to repeat them. */
+:root,
+[data-palette] {
+  --gradient: linear-gradient(120deg, var(--g1), var(--g2), var(--g3));
+  --line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+  --raised: color-mix(in srgb, var(--ink) 6%, var(--surface));
+}

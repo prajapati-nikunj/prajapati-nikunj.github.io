@@ -1,0 +1,38 @@
+/* Moving pictures for the principles. Without animation each one rests in its finished state. */
+.pa-fill { fill: var(--primary); }
+.pa-accent { fill: var(--accent); }
+.pa-soft { fill: var(--raised); stroke: var(--line-strong); }
+.pa-ink { fill: var(--ink); }
+.pa-mute { fill: var(--muted); }
+.pa-dot { fill: var(--accent); }
+.pa :is(.pa-ring, .pa-limit, .pa-tick, .pa-focus) { fill: none; }
+.pa-ring { stroke: var(--accent); stroke-width: 2.5; transform-origin: 120px 60px; animation: pa-turn var(--t) linear infinite; }
+.pa-limit { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 6; }
+.pa-tick { stroke: var(--on-primary); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pa-focus { stroke: var(--accent); stroke-width: 3; animation: pa-focus 4.5s var(--ease-out) infinite; }
+.pa-text { fill: var(--ink); font: 700 19px var(--font-display), sans-serif; text-anchor: middle; dominant-baseline: central; }
+/* The names of the rings */
+.pa-label path { fill: none; stroke: var(--line-strong); }
+.pa-label text { fill: var(--muted); font: 500 5.4px var(--font-text), sans-serif; dominant-baseline: central; }
+.pa-label .pa-core { fill: var(--on-primary); font-weight: 700; text-anchor: middle; }
+.pa-on { fill: var(--on-primary); }
+.pa-inward { animation: pa-inward 2.8s calc(var(--i) * 0.7s) ease-in infinite both; }
+.pa-drop { animation: pa-drop 5s calc(var(--i) * 0.16s) infinite both; }
+.pa-merge { opacity: 0; animation: pa-merge 4.4s infinite; }
+.pa-one { transform-origin: 120px 60px; animation: pa-one 4.4s infinite; }
+.pa-part { animation: pa-part 5.2s calc(var(--i) * 0.12s) infinite both; }
+.pa-card { animation: pa-card 5.2s infinite both; }
+.pa-bar { transform-box: fill-box; transform-origin: bottom; animation: pa-bar 1.3s calc(var(--i) * -0.23s) ease-in-out infinite alternate; }
+.pa-grow { font-size: 40px; transform-origin: 58px 62px; animation: pa-grow 2.6s ease-in-out infinite alternate; }
+[data-paused='true'] .pa * { animation-play-state: paused; }
+
+@keyframes pa-turn { to { transform: rotate(var(--turn)); } }
+@keyframes pa-inward { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-34px); } }
+@keyframes pa-drop { 0% { opacity: 0; transform: translateY(-46px); } 14%, 88% { opacity: 1; transform: none; animation-timing-function: ease-in; } 11% { transform: translateY(4px); } 98%, 100% { opacity: 0; transform: translateY(26px); } }
+@keyframes pa-merge { 0%, 18% { opacity: 1; transform: translateX(var(--x)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); } 42% { opacity: 1; transform: none; } 46%, 88% { opacity: 0; transform: none; } 89% { opacity: 0; transform: translateX(var(--x)); } 100% { opacity: 1; transform: translateX(var(--x)); } }
+@keyframes pa-one { 0%, 38%, 90%, 100% { transform: scale(1); } 48% { transform: scale(1.18); } 56% { transform: scale(1); } }
+@keyframes pa-part { 0%, 8% { opacity: 0.7; transform: translate(var(--x), var(--y)); animation-timing-function: cubic-bezier(0.3, 1.2, 0.4, 1); } 34%, 84% { opacity: 1; transform: none; animation-timing-function: ease-in-out; } 100% { opacity: 0.7; transform: translate(var(--x), var(--y)); } }
+@keyframes pa-card { 0%, 14% { opacity: 0.25; } 38%, 84% { opacity: 1; } 100% { opacity: 0.25; } }
+@keyframes pa-bar { to { transform: scaleY(var(--h)); } }
+@keyframes pa-grow { from { transform: scale(0.72); } to { transform: scale(1.12); } }
+@keyframes pa-focus { 0%, 26% { transform: none; } 33%, 59% { transform: translateY(28px); } 66%, 93% { transform: translateY(56px); } 100% { transform: none; } }

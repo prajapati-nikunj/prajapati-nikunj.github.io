@@ -1,0 +1,319 @@
+/* The NxN Gym app screens and characters. Sizes are in em, and 1em follows the phone's width. */
+.gym {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 5.6em 1.7em 1.9em;
+  font-size: 3.6cqw;
+  line-height: 1.4;
+  text-align: left;
+  color: #fff;
+  background:
+    radial-gradient(75% 34% at 50% 38%, rgb(255 106 26 / 0.42), transparent),
+    radial-gradient(90% 30% at 50% 104%, rgb(255 106 26 / 0.3), transparent),
+    linear-gradient(#24110a, #100805 62%);
+}
+.gym-status {
+  position: absolute;
+  inset: 1.35em 2.4em auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.15em;
+}
+.gym-status i {
+  position: absolute;
+  left: 50%;
+  top: -0.25em;
+  width: 7.2em;
+  height: 2.1em;
+  translate: -50% 0;
+  border-radius: 2em;
+  background: #000;
+}
+.gym-status b {
+  width: 1.9em;
+  height: 0.95em;
+  border-radius: 0.3em;
+  background: #fff;
+}
+.gym-title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 2.35em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.gym small {
+  font-size: 1em;
+  color: #e9d3c8;
+}
+.gym-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+.gym-avatar {
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 1.2em;
+  background: #ff7a2b -0.35em 0.25em / 4.7em auto no-repeat;
+}
+.gym-card {
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: 1.7em;
+  background: rgb(255 255 255 / 0.07);
+}
+.gym-button {
+  margin-top: auto;
+  padding: 1.05em;
+  border-radius: 1.4em;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.2em;
+  color: #1c0a00;
+  background: linear-gradient(100deg, #ff8a3c, #ff6a1a);
+}
+.gym-ring circle {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke: rgb(255 255 255 / 0.14);
+}
+.gym-ring circle + circle {
+  stroke: #ff8a3c;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 73;
+  animation: gym-ring 1.5s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.gym-plan {
+  display: grid;
+  gap: 0.65em;
+  margin-top: 0.8em;
+}
+.gym-plan > div {
+  display: grid;
+  grid-template-columns: 3.4em 1fr auto;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.55em 1.1em 0.55em 0.7em;
+  animation: gym-up 0.6s calc(0.25s + var(--i) * 0.1s) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.gym-plan > div:first-child {
+  background: #b83d10;
+}
+.gym-plan > div:first-child small {
+  color: #fff;
+}
+.gym-plan img {
+  width: 3.3em;
+  height: 3.3em;
+  border-radius: 0.9em;
+  object-fit: cover;
+  object-position: top;
+}
+.gym-plan strong {
+  display: block;
+  font-size: 1.1em;
+  line-height: 1.2;
+}
+.gym-steps {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.35em;
+  margin-bottom: 1.5em;
+}
+.gym-steps i {
+  height: 0.32em;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.2);
+}
+.gym-steps .done {
+  background: #fff;
+}
+.gym-steps .now {
+  background: linear-gradient(90deg, #ff8a3c 0 0) 0 / 0 100% no-repeat rgb(255 255 255 / 0.2);
+  animation: gym-fill 3.6s linear forwards;
+}
+.gym-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0.6em 0;
+}
+.gym-stage::before {
+  content: '';
+  position: absolute;
+  inset: auto 14% 0.2em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+  animation: gym-shadow var(--beat, 1.6s) ease-in-out infinite alternate;
+}
+.gym-stage img {
+  position: absolute;
+  inset: 0;
+  margin: auto auto 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  padding-bottom: 0.9em;
+  transform-origin: 50% 96%;
+}
+.gym-calm::before {
+  content: none;
+}
+.gym-calm img {
+  padding: 1.6em 0 0;
+  object-position: center;
+}
+.gym-stretch { animation: gym-stretch 0.9s ease-in-out infinite alternate; }
+.gym-jog { animation: gym-jog 0.19s ease-out infinite alternate; }
+.gym-curls { animation: gym-curls 0.7s ease-in-out infinite alternate; }
+.gym-breathing { animation: gym-breathing 3s ease-in-out infinite alternate; }
+.gym-reps {
+  position: absolute;
+  right: 0;
+  top: -5.2em;
+  display: grid;
+  place-items: center;
+  width: 5.4em;
+  height: 5.4em;
+  border-radius: 50%;
+  line-height: 1.05;
+  text-align: center;
+}
+.gym-reps b {
+  display: block;
+  font-size: 2em;
+}
+.gym-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0.9em 0 1.1em;
+  padding: 0.95em 0;
+  text-align: center;
+}
+.gym-stats b {
+  display: block;
+  font-size: 1.75em;
+  line-height: 1.15;
+}
+.gym-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 21em;
+  height: 21em;
+  margin: -10.5em 0 0 -10.5em;
+  border-radius: 50%;
+  border: 1px solid rgb(255 160 100 / 0.55);
+  background: radial-gradient(closest-side, rgb(255 122 43 / 0.32), transparent);
+  animation: gym-halo 3s calc(var(--i) * 0.16s) ease-in-out infinite alternate;
+}
+.gym-word {
+  display: grid;
+  height: 1.3em;
+}
+.gym-word span {
+  grid-area: 1 / 1;
+  animation: gym-word 6s infinite both;
+}
+.gym-word span + span {
+  opacity: 0;
+  animation-delay: -3s;
+}
+.gym-sheet {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1em 1.7em 1.9em;
+  border-radius: 2.6em 2.6em 0 0;
+  background: linear-gradient(#3a1a0e, #1c0d07);
+  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.2);
+  animation: gym-sheet 0.7s 0.25s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.gym-step {
+  display: grid;
+  grid-template-columns: 1fr 2.6em 2.6em 2.6em;
+  align-items: center;
+  padding: 0.75em 0;
+  text-align: center;
+  font-size: 1.15em;
+}
+.gym-step span:first-child {
+  text-align: left;
+}
+.gym-step u {
+  text-decoration: none;
+  line-height: 2.2em;
+  border-radius: 0.8em;
+  background: rgb(255 255 255 / 0.12);
+}
+.gym-step .press {
+  animation: gym-press 0.55s 0.9s 2;
+}
+.gym-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.7em;
+  height: 12.5em;
+  margin: 1.1em 0 0.4em;
+  align-items: end;
+  text-align: center;
+}
+.gym-bars i {
+  display: block;
+  border-radius: 0.7em;
+  background: rgb(255 255 255 / 0.22);
+  transform-origin: bottom;
+  animation: gym-grow 0.9s calc(0.2s + var(--i) * 0.08s) cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.gym-bars .today i {
+  background: linear-gradient(#ff9a55, #ff6a1a);
+}
+.gym-bubble {
+  max-width: 82%;
+  padding: 0.8em 1.1em;
+  border-radius: 1.4em 1.4em 1.4em 0.4em;
+  background: rgb(255 255 255 / 0.12);
+  animation: gym-up 0.55s var(--wait) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.gym-bubble.mine {
+  margin: 0.7em 0 0 auto;
+  border-radius: 1.4em 1.4em 0.4em 1.4em;
+  color: #1c0a00;
+  background: #ff8a3c;
+}
+
+/* Characters outside the phone */
+.crew-idle {
+  transform-origin: 50% 100%;
+  animation: crew-idle var(--pace) ease-in-out infinite alternate;
+}
+.phone-float {
+  animation: phone-float 4.5s ease-in-out infinite alternate;
+}
+/* Only what loops: a screen that has just opened still finishes its entrance. */
+[data-paused='true'] :is(.crew-idle, .phone-float, .gym-stage *, .gym-word *) {
+  animation-play-state: paused;
+}
+
+@keyframes gym-ring { from { stroke-dashoffset: 100; } }
+@keyframes gym-up { from { opacity: 0; transform: translateY(1.6em); } }
+@keyframes gym-fill { to { background-size: 100% 100%; } }
+@keyframes gym-shadow { from { transform: scaleX(0.86); } to { transform: scaleX(1.06); } }
+@keyframes gym-stretch { from { transform: rotate(-7deg) skewX(3deg); } to { transform: rotate(5deg) skewX(-4deg); } }
+@keyframes gym-jog { from { transform: scale(1.012, 0.985); } to { transform: translateY(-4%) rotate(1deg); } }
+@keyframes gym-curls { from { transform: rotate(-1.6deg) scale(1.01, 0.985); } to { transform: rotate(1.8deg) scale(0.995, 1.012); } }
+@keyframes gym-breathing { from { transform: scale(0.98); } to { transform: scale(1.03, 1.05); } }
+@keyframes gym-halo { from { transform: scale(calc(0.62 + var(--i) * 0.1)); opacity: 0.45; } to { transform: scale(calc(0.86 + var(--i) * 0.16)); opacity: 1; } }
+@keyframes gym-word { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes gym-sheet { from { transform: translateY(100%); } }
+@keyframes gym-press { 45% { background: #ff8a3c; transform: scale(0.86); } }
+@keyframes gym-grow { from { transform: scaleY(0); } }
+@keyframes crew-idle { from { transform: rotate(calc(var(--lean) * -1)) scaleY(0.988); } to { transform: rotate(var(--lean)) scaleY(1.012); } }
+@keyframes phone-float { from { transform: translateY(5px); } to { transform: translateY(-9px); } }
